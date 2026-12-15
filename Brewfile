@@ -16,6 +16,10 @@ brew "zsh-completions"          # extra tab-completion definitions
 brew "zsh-autosuggestions"      # grey "ghost text" suggestions from history (→ to accept)
 brew "zsh-syntax-highlighting"  # colours commands green/red as you type
 brew "fzf"                      # fuzzy Ctrl-R history, Ctrl-T file picker
+brew "starship"                 # fast prompt: git status, language versions, etc.
+
+# ---------- Fonts ----------
+cask "font-jetbrains-mono-nerd-font"   # icons for starship; set in iTerm2 > Profiles > Text
 
 # ---------- Containers & Kubernetes ----------
 cask "orbstack"

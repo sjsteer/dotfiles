@@ -22,6 +22,9 @@ command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"
 # ---------- fzf (Ctrl-R history, Ctrl-T files, Alt-C cd) ----------
 command -v fzf >/dev/null && source <(fzf --zsh)
 
+# ---------- Prompt ----------
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
 # ---------- Plugins (keep syntax-highlighting last) ----------
 [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
   source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
