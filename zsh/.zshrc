@@ -16,6 +16,9 @@ zstyle ':completion:*' menu select                          # arrow-key menu on 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'      # case-insensitive
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
+# ---------- Node (fnm): auto-switches version on cd if .nvmrc/.node-version exists ----------
+command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"
+
 # ---------- fzf (Ctrl-R history, Ctrl-T files, Alt-C cd) ----------
 command -v fzf >/dev/null && source <(fzf --zsh)
 
