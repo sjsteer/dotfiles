@@ -20,6 +20,7 @@ git config --file ~/.gitconfig.local user.email you@example.com
 | `zsh/.zprofile`  | `~/.zprofile`  |
 | `zsh/.zshenv`    | `~/.zshenv`    |
 | `git/.gitconfig` | `~/.gitconfig` |
+| `starship/starship.toml` | `~/.config/starship.toml` |
 
 ## Per-machine settings (never committed)
 

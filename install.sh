@@ -28,6 +28,8 @@ link zsh/.zshrc      .zshrc
 link zsh/.zprofile   .zprofile
 link zsh/.zshenv     .zshenv
 link git/.gitconfig  .gitconfig
+mkdir -p "$HOME/.config"
+link starship/starship.toml .config/starship.toml
 
 echo "==> brew bundle"
 brew bundle --file="$DOTFILES/Brewfile"
