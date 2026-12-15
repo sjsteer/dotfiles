@@ -1,0 +1,12 @@
+[user]
+	name = sjsteer
+	# email is set per machine in ~/.gitconfig.local (personal vs work)
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[include]
+	path = ~/.gitconfig.local
