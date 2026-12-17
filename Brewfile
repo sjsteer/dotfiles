@@ -24,6 +24,18 @@ cask "font-jetbrains-mono-nerd-font"   # icons for starship; set in iTerm2 > Pro
 # ---------- Containers & Kubernetes ----------
 cask "orbstack"
 
+# ---------- Azure ----------
+tap "azure/bicep"
+tap "azure/functions"
+tap "hashicorp/tap"
+cask "azure-cli"                         # az: login, manage resources
+brew "azure-dev"                         # azd: Azure Developer CLI: `azd up`
+brew "azcopy"                            # fast bulk copy to/from Storage
+brew "azure/bicep/bicep"                 # Bicep IaC
+brew "hashicorp/tap/terraform"           # Terraform IaC
+brew "azure/functions/azure-functions-core-tools@4"  # run Functions locally: `func start`
+cask "microsoft-azure-storage-explorer"  # GUI for blobs/queues/tables
+
 # ---------- Languages ----------
 brew "uv"                # Python: then `uv python install 3.12`
 brew "fnm"               # Node:   then `fnm install --lts`
