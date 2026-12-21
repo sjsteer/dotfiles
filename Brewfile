@@ -22,7 +22,12 @@ brew "starship"                 # fast prompt: git status, language versions, et
 cask "font-jetbrains-mono-nerd-font"   # icons for starship; set in iTerm2 > Profiles > Text
 
 # ---------- Containers & Kubernetes ----------
-cask "orbstack"
+cask "orbstack"                  # Docker + local Kubernetes
+brew "kubernetes-cli"            # kubectl (OrbStack bundles an older one)
+brew "helm"                      # install/manage charts
+brew "k9s"                       # full-screen cluster UI
+brew "kubectx"                   # kubectx / kubens: switch cluster / namespace
+brew "stern"                     # tail logs from many pods at once
 
 # ---------- Azure ----------
 tap "azure/bicep"
