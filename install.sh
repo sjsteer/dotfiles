@@ -31,6 +31,12 @@ link git/.gitconfig  .gitconfig
 mkdir -p "$HOME/.config"
 link starship/starship.toml .config/starship.toml
 
+echo "==> Trust third-party taps used in the Brewfile"
+for tap in azure/bicep azure/functions azure/kubelogin hashicorp/tap; do
+  brew tap "$tap"
+  brew trust "$tap"
+done
+
 echo "==> brew bundle"
 brew bundle --file="$DOTFILES/Brewfile"
 

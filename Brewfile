@@ -32,9 +32,11 @@ brew "stern"                     # tail logs from many pods at once
 # ---------- Azure ----------
 tap "azure/bicep"
 tap "azure/functions"
+tap "azure/kubelogin"
 tap "hashicorp/tap"
 cask "azure-cli"                         # az: login, manage resources
 brew "azure-dev"                         # azd: Azure Developer CLI: `azd up`
+brew "azure/kubelogin/kubelogin"         # Entra ID login for AKS (not the core "kubelogin")
 brew "azcopy"                            # fast bulk copy to/from Storage
 brew "azure/bicep/bicep"                 # Bicep IaC
 brew "hashicorp/tap/terraform"           # Terraform IaC
