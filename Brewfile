@@ -50,5 +50,6 @@ brew "fnm"               # Node:   then `fnm install --lts`
 # ---------- Apps ----------
 cask "visual-studio-code"
 cask "claude-code"
+cask "t3-code"                   # T3 Code: minimal GUI for AI code agents
 cask "iterm2"
 cask "vorssaint"
