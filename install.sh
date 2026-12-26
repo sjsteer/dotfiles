@@ -5,10 +5,15 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
-# Symlink $DOTFILES/$1 -> ~/$2, backing up any real file already there.
+# Symlink $DOTFILES/$1 -> ~/$2, backing up anything already there
+# (including a symlink that points somewhere else).
 link() {
   local src="$DOTFILES/$1" dest="$HOME/$2"
-  if [[ -e "$dest" && ! -L "$dest" ]]; then
+  if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
+    echo "  already linked ~/$2"
+    return
+  fi
+  if [[ -e "$dest" || -L "$dest" ]]; then
     mv "$dest" "$dest.backup.$(date +%Y%m%d%H%M%S)"
     echo "  backed up existing $dest"
   fi
