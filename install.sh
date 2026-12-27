@@ -30,6 +30,12 @@ link zsh/.zshenv     .zshenv
 link git/.gitconfig  .gitconfig
 mkdir -p "$HOME/.config"
 link starship/starship.toml .config/starship.toml
+if [[ -f "$DOTFILES/vscode/settings.json" ]]; then
+  mkdir -p "$HOME/Library/Application Support/Code/User"
+  link vscode/settings.json "Library/Application Support/Code/User/settings.json"
+else
+  echo "  no saved VS Code settings yet: skipping"
+fi
 
 echo "==> Trust third-party taps used in the Brewfile"
 for tap in azure/bicep azure/functions azure/kubelogin hashicorp/tap; do
