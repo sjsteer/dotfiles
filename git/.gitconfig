@@ -1,12 +1,23 @@
 [user]
 	name = sjsteer
 	# email is set per machine in ~/.gitconfig.local (personal vs work)
+	# refuse to commit rather than guess an email if that file is missing
+	useConfigOnly = true
 
 [init]
 	defaultBranch = main
 
 [pull]
 	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[rerere]
+	enabled = true
 
 [include]
 	path = ~/.gitconfig.local
