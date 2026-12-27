@@ -46,22 +46,6 @@ done
 echo "==> brew bundle"
 brew bundle --file="$DOTFILES/Brewfile"
 
-echo "==> VS Code extensions"
-EXTENSIONS="$DOTFILES/vscode/extensions.sh"
-# Pause the watcher so it can't save a half-installed list.
-"$EXTENSIONS" unwatch
-if [[ -f "$DOTFILES/vscode/extensions.txt" ]]; then
-  if "$EXTENSIONS" install; then
-    "$EXTENSIONS" watch
-  else
-    echo "  !! some extensions failed to install, so changes are not being saved to extensions.txt."
-    echo "     Fix or remove them in vscode/extensions.txt, then re-run install.sh."
-  fi
-else
-  "$EXTENSIONS" save
-  "$EXTENSIONS" watch
-fi
-
 echo "==> iTerm2: load settings from $DOTFILES/iterm2"
 if [[ -f "$DOTFILES/iterm2/com.googlecode.iterm2.plist" ]]; then
   defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$DOTFILES/iterm2"

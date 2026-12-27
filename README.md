@@ -34,12 +34,7 @@ Add it to `Brewfile` first, then run `brew bundle --file=~/Brewfile`, then commi
 
 ## VS Code
 
-Just use VS Code as normal, then commit what changed:
-
-- **Settings** are symlinked (see the table above).
-- **Extensions** are listed in `vscode/extensions.txt`. Installing or uninstalling one in VS Code updates the list automatically: `install.sh` sets up a macOS background job (`vscode/extensions.sh watch`) that does it. On a new Mac, `install.sh` installs everything in the list.
-
-To save an existing Mac's setup, run this once. `install.sh` creates the extension list itself:
+To save an existing Mac's settings, run this once:
 
 ```sh
 cd ~/dotfiles
@@ -48,6 +43,4 @@ cp -i ~/Library/Application\ Support/Code/User/settings.json vscode/settings.jso
 ./install.sh
 ```
 
-Check `vscode/settings.json` for tokens before committing. Turn off Settings and Extensions in VS Code's Settings Sync so it doesn't compete with this repo.
-
-With more than one Mac, run `install.sh` after pulling, before changing extensions. The list always mirrors the Mac you're on, so it would otherwise drop ones you haven't installed there yet. `install.sh` adds missing extensions but doesn't uninstall any.
+Check `vscode/settings.json` for tokens before committing. Turn off Settings in VS Code's Settings Sync so it doesn't compete with this repo.
