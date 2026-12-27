@@ -21,6 +21,7 @@ git config --file ~/.gitconfig.local user.email you@example.com
 | `zsh/.zshenv`    | `~/.zshenv`    |
 | `git/.gitconfig` | `~/.gitconfig` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
+| `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
 
 ## Per-machine settings (never committed)
 
@@ -30,3 +31,16 @@ git config --file ~/.gitconfig.local user.email you@example.com
 ## Adding a tool
 
 Add it to `Brewfile` first, then run `brew bundle --file=~/Brewfile`, then commit.
+
+## VS Code
+
+To save an existing Mac's settings, run this once:
+
+```sh
+cd ~/dotfiles
+mkdir -p vscode
+cp -i ~/Library/Application\ Support/Code/User/settings.json vscode/settings.json
+./install.sh
+```
+
+Check `vscode/settings.json` for tokens before committing. Turn off Settings in VS Code's Settings Sync so it doesn't compete with this repo.
